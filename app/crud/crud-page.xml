@@ -1,0 +1,106 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo"
+      backgroundColor="#0d1117">
+
+  <ActionBar backgroundColor="#161b22">
+    <Label text="CRUD" color="white" fontSize="18" fontWeight="bold"/>
+    <ActionItem android.position="actionBar">
+      <StackLayout orientation="horizontal" verticalAlignment="center" padding="0 8">
+        <Label text="{{ engineLabel }}"
+               color="#f97316" fontSize="12" marginRight="8"
+               verticalAlignment="center"/>
+        <Switch checked="{{ useSQLite }}"
+                checkedChange="onSwitchChange"
+                offBackgroundColor="#444" color="#f97316"/>
+      </StackLayout>
+    </ActionItem>
+  </ActionBar>
+
+  <!-- GridLayout: fila superior fija, fila inferior ocupa el resto -->
+  <GridLayout rows="auto, *" padding="16">
+
+    <!-- FILA SUPERIOR: formulario -->
+    <StackLayout row="0">
+
+      <StackLayout orientation="horizontal" marginBottom="12">
+        <Label text="{{ engineLabel }}"
+               backgroundColor="{{ useSQLite ? '#1a3a1a' : '#1a1a3a' }}"
+               color="{{ useSQLite ? '#3fb950' : '#79c0ff' }}"
+               padding="4 12" borderRadius="20"
+               fontSize="12" fontWeight="bold"/>
+        <Label text=" activo" color="#8b949e" fontSize="12"
+               verticalAlignment="center"/>
+      </StackLayout>
+
+      <TextField hint="Nombre" text="{{ formNombre }}"
+                 backgroundColor="#161b22" color="white"
+                 borderColor="#30363d" borderWidth="1"
+                 borderRadius="6" padding="10" marginBottom="8"/>
+
+      <TextField hint="Descripción" text="{{ formDescripcion }}"
+                 backgroundColor="#161b22" color="white"
+                 borderColor="#30363d" borderWidth="1"
+                 borderRadius="6" padding="10" marginBottom="12"/>
+
+      <GridLayout columns="*, *" marginBottom="12">
+        <Button col="0" text="➕ Agregar" tap="onInsert"
+                backgroundColor="#238636" color="white"
+                borderRadius="6" padding="10" marginRight="4"/>
+        <Button col="1" text="Limpiar" tap="onClear"
+                backgroundColor="#30363d" color="white"
+                borderRadius="6" padding="10" marginLeft="4"/>
+      </GridLayout>
+
+      <Label text="{{ itemCount }}"
+             color="#8b949e" fontSize="12"
+             textAlignment="center" marginBottom="8"/>
+
+    </StackLayout>
+
+    <!-- FILA INFERIOR: lista ocupa todo el espacio restante -->
+    <GridLayout row="1">
+
+      <!-- Mensaje vacío -->
+      <Label text="No hay registros. ¡Agrega el primero!"
+             visibility="{{ emptyVisible }}"
+             color="#8b949e" fontSize="14"
+             textAlignment="center"
+             verticalAlignment="center"/>
+
+      <!-- Lista -->
+      <ListView items="{{ items }}"
+                visibility="{{ listVisible }}"
+                backgroundColor="transparent"
+                separatorColor="transparent">
+        <ListView.itemTemplate>
+          <GridLayout columns="*, auto, auto"
+                      backgroundColor="#161b22"
+                      borderRadius="8"
+                      padding="12"
+                      margin="2 0">
+
+            <StackLayout col="0" verticalAlignment="center">
+              <Label text="{{ nombre }}"
+                     color="white" fontSize="14" fontWeight="bold"/>
+              <Label text="{{ descripcion }}"
+                     color="#8b949e" fontSize="12"/>
+            </StackLayout>
+
+            <Button col="1" text="✎" tap="onEdit"
+                    backgroundColor="#1f4e79" color="white"
+                    width="36" height="36"
+                    borderRadius="18" marginRight="6"/>
+
+            <Button col="2" text="✕" tap="onDelete"
+                    backgroundColor="#6e1a1a" color="white"
+                    width="36" height="36"
+                    borderRadius="18"/>
+
+          </GridLayout>
+        </ListView.itemTemplate>
+      </ListView>
+
+    </GridLayout>
+
+  </GridLayout>
+</Page>

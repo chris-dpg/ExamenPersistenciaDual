@@ -1,0 +1,30 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      navigatingTo="onNavigatingTo"
+      backgroundColor="#0d1117">
+  <ActionBar title="Pruebas Unitarias" backgroundColor="#161b22" color="#f97316">
+    <NavigationButton android.systemIcon="ic_menu_back"/>
+  </ActionBar>
+
+  <ScrollView>
+    <StackLayout padding="16">
+      <Button text="▶ Ejecutar Todas las Pruebas" tap="runTests"
+              backgroundColor="#f97316" color="#0d1117"
+              fontSize="14" fontWeight="bold"
+              borderRadius="6" padding="12" marginBottom="16"/>
+
+      <ListView items="{{ results }}" height="500"
+                backgroundColor="transparent" separatorColor="#30363d">
+        <ListView.itemTemplate>
+          <StackLayout padding="12" backgroundColor="#161b22"
+                       borderRadius="6" margin="2">
+            <Label text="{{ name }}" color="white" fontSize="13" fontWeight="bold"/>
+            <Label text="{{ status }}"
+                   color="{{ passed ? '#3fb950' : '#f85149' }}"
+                   fontSize="12"/>
+          </StackLayout>
+        </ListView.itemTemplate>
+      </ListView>
+
+    </StackLayout>
+  </ScrollView>
+</Page>

@@ -1,0 +1,20 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      backgroundColor="#0d1117">
+  <ActionBar title="Persistencia Dual" backgroundColor="#161b22" color="#f97316"/>
+
+  <StackLayout verticalAlignment="center" horizontalAlignment="center">
+    <Label text="Examen: Persistencia Dual"
+           fontSize="22" fontWeight="bold" color="white"
+           textAlignment="center" marginBottom="8"/>
+    <Label text="FIS - EPN · Semestre 2026"
+           fontSize="13" color="#f97316"
+           textAlignment="center" marginBottom="40"/>
+
+    <Button text="Abrir CRUD"
+            tap="goToCrud"
+            backgroundColor="#f97316" color="#0d1117"
+            fontSize="15" fontWeight="bold"
+            borderRadius="8" padding="14 24"
+            width="250"/>
+  </StackLayout>
+</Page>
